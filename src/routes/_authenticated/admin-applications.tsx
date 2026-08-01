@@ -683,7 +683,7 @@ function AdminApplicationsPage() {
               const stage1CapReached =
                 stage1CountForPs >= 4 && !selected.is_stage1_awardee;
               return (
-                <div className="mt-4 flex flex-wrap items-center gap-2">
+                <div className="mt-4 flex flex-wrap items-start gap-2">
                   <FlagButton
                     active={selected.is_shortlisted}
                     onLabel="Shortlisted for PoC (Top 10)"

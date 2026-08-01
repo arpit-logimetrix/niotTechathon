@@ -263,7 +263,9 @@ export function BankDetailsCard() {
           </div>
 
           <div>
-            <FieldLabel>Cancelled cheque / bank proof</FieldLabel>
+            <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Cancelled cheque / bank proof
+            </div>
             <input
               ref={inputRef}
               type="file"

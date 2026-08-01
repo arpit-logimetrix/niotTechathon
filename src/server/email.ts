@@ -72,32 +72,11 @@ export async function sendEmail(message: EmailMessage): Promise<{ sent: boolean 
     const nodemailer = await import("nodemailer");
 
     if (!config) {
-      console.log(`[email] SMTP not configured. Falling back to Ethereal Email test account...`);
-      
-      if (!testTransport) {
-        const nm = nodemailer.default || nodemailer;
-        const testAccount = await nm.createTestAccount();
-        testTransport = nm.createTransport({
-          host: "smtp.ethereal.email",
-          port: 587,
-          secure: false,
-          auth: {
-            user: testAccount.user,
-            pass: testAccount.pass,
-          },
-        });
-      }
-      
-      const info = await testTransport.sendMail({
-        from: '"Technothon Testing" <test@technothon.example.com>',
-        to: message.to,
-        subject: message.subject,
-        text: message.text,
-      });
-
-      const nm = nodemailer.default || nodemailer;
-      console.log(`[email] Test email sent! Preview URL: ${nm.getTestMessageUrl(info)}`);
-      return { sent: true };
+      console.log(`[email] SMTP not configured. Simulating email send...`);
+      console.log(`[email] TO: ${message.to}`);
+      console.log(`[email] SUBJECT: ${message.subject}`);
+      console.log(`[email] BODY:\n${message.text}`);
+      return { sent: false };
     }
 
     const nm = nodemailer.default || nodemailer;
