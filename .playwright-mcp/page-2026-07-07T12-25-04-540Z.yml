@@ -1,0 +1,160 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - link "Skip to main content" [ref=e5] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - img "State Emblem of India" [ref=e8]
+          - generic [ref=e9]:
+            - text: भारत सरकार|Government of India
+            - generic [ref=e10]: ·Ministry of Earth Sciences
+        - generic [ref=e11]:
+          - generic [ref=e12]: Text size
+          - generic [ref=e13]:
+            - button "Decrease text size" [ref=e14]: A-
+            - button "Default text size" [pressed] [ref=e15]: A
+            - button "Increase text size" [ref=e16]: A+
+    - banner [ref=e17]:
+      - generic [ref=e18]:
+        - link "Technothon Challenge 2026 — Innovation in Deep-Sea Mining Technologies Technothon Challenge NIOT · Ministry of Earth Sciences" [ref=e19] [cursor=pointer]:
+          - /url: /
+          - img "Technothon Challenge 2026 — Innovation in Deep-Sea Mining Technologies" [ref=e20]
+          - generic [ref=e21]:
+            - generic [ref=e22]: Technothon Challenge
+            - generic [ref=e23]: NIOT · Ministry of Earth Sciences
+        - navigation [ref=e24]:
+          - link "Home" [ref=e25] [cursor=pointer]:
+            - /url: /
+            - text: Home
+          - link "About" [ref=e26] [cursor=pointer]:
+            - /url: /about
+            - text: About
+          - link "Theme" [ref=e27] [cursor=pointer]:
+            - /url: /theme
+            - text: Theme
+          - link "Timeline" [ref=e28] [cursor=pointer]:
+            - /url: /timeline
+            - text: Timeline
+          - link "Guidelines" [ref=e29] [cursor=pointer]:
+            - /url: /guidelines
+            - text: Guidelines
+          - link "Prizes" [ref=e30] [cursor=pointer]:
+            - /url: /prizes
+            - text: Prizes
+          - link "FAQ" [ref=e31] [cursor=pointer]:
+            - /url: /faq
+            - text: FAQ
+          - link "Contact" [ref=e32] [cursor=pointer]:
+            - /url: /contact
+            - text: Contact
+          - link "Register" [ref=e33] [cursor=pointer]:
+            - /url: /register
+    - main [ref=e34]:
+      - generic [ref=e36]:
+        - generic [ref=e37]: Guidelines
+        - heading "Rules of participation" [level=1] [ref=e38]
+        - paragraph [ref=e39]: Read carefully before you register. Submissions that don't conform will be disqualified without review.
+      - generic [ref=e42]:
+        - generic [ref=e44]:
+          - heading "Team composition" [level=2] [ref=e45]
+          - list [ref=e47]:
+            - listitem [ref=e48]: Teams must have between 2 and 5 members.
+            - listitem [ref=e49]: Each member must be an Indian citizen or a foreign student enrolled at an Indian institution.
+            - listitem [ref=e50]: A team may include one external mentor (faculty or industry expert). Mentors are not counted as team members.
+            - listitem [ref=e51]: An individual may be part of only one team.
+        - generic [ref=e53]:
+          - heading "Stage 1 — Abstract submission" [level=2] [ref=e54]
+          - list [ref=e56]:
+            - listitem [ref=e57]: "Abstract: 300–500 words describing the problem, proposed approach, and expected impact."
+            - listitem [ref=e58]: Choose one sub-theme (see Theme page).
+            - listitem [ref=e59]: English only. Plagiarism will lead to disqualification.
+        - generic [ref=e61]:
+          - heading "Stage 2 — Detailed proposal" [level=2] [ref=e62]
+          - list [ref=e64]:
+            - listitem [ref=e65]: "Technical report: max 15 pages (PDF, 25 MB)."
+            - listitem [ref=e66]: "Prototype or simulation video: max 3 minutes."
+            - listitem [ref=e67]: Environmental & ecological impact analysis is mandatory.
+        - generic [ref=e69]:
+          - heading "Evaluation criteria" [level=2] [ref=e70]
+          - list [ref=e72]:
+            - listitem [ref=e73]: Novelty and originality — 25%
+            - listitem [ref=e74]: Technical feasibility — 25%
+            - listitem [ref=e75]: Environmental sustainability — 25%
+            - listitem [ref=e76]: Scalability & impact on India's Deep Ocean Mission — 25%
+        - generic [ref=e78]:
+          - heading "Code of conduct" [level=2] [ref=e79]
+          - paragraph [ref=e81]: All participants must comply with the Digital Personal Data Protection Act, 2023. All submissions become part of the challenge archive. Intellectual property remains with the teams; NIOT reserves a non-exclusive right to reference the work in official publications.
+    - contentinfo [ref=e82]:
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - img "Technothon Challenge 2026 logo" [ref=e86]
+            - generic [ref=e87]:
+              - generic [ref=e88]: Technothon Challenge 2026
+              - generic [ref=e89]: Sustainable Deep Sea Mining
+          - paragraph [ref=e90]: India's deep ocean mining Technothon — a national innovation challenge organised by the National Institute of Ocean Technology, an autonomous institute under the Ministry of Earth Sciences, Government of India.
+          - generic [ref=e91]:
+            - link "NIOT" [ref=e92] [cursor=pointer]:
+              - /url: https://www.niot.res.in
+              - text: NIOT
+              - img [ref=e93]
+            - link "Ministry of Earth Sciences" [ref=e97] [cursor=pointer]:
+              - /url: https://www.moes.gov.in
+              - text: Ministry of Earth Sciences
+              - img [ref=e98]
+            - link "India.gov.in" [ref=e102] [cursor=pointer]:
+              - /url: https://www.india.gov.in
+              - text: India.gov.in
+              - img [ref=e103]
+            - link "Open Government Data" [ref=e107] [cursor=pointer]:
+              - /url: https://www.data.gov.in
+              - text: Open Government Data
+              - img [ref=e108]
+        - generic [ref=e112]:
+          - generic [ref=e113]: Explore
+          - list [ref=e114]:
+            - listitem [ref=e115]:
+              - link "About the Challenge" [ref=e116] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e117]:
+              - link "Theme" [ref=e118] [cursor=pointer]:
+                - /url: /theme
+            - listitem [ref=e119]:
+              - link "Timeline" [ref=e120] [cursor=pointer]:
+                - /url: /timeline
+            - listitem [ref=e121]:
+              - link "Guidelines" [ref=e122] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=e123]:
+              - link "Prizes" [ref=e124] [cursor=pointer]:
+                - /url: /prizes
+        - generic [ref=e125]:
+          - generic [ref=e126]: Policies
+          - list [ref=e127]:
+            - listitem [ref=e128]:
+              - link "Privacy Policy" [ref=e129] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e130]:
+              - link "Terms of Use" [ref=e131] [cursor=pointer]:
+                - /url: /terms
+            - listitem [ref=e132]:
+              - link "Accessibility" [ref=e133] [cursor=pointer]:
+                - /url: /accessibility
+            - listitem [ref=e134]:
+              - link "Copyright Policy" [ref=e135] [cursor=pointer]:
+                - /url: /copyright
+        - generic [ref=e136]:
+          - generic [ref=e137]: Contact
+          - list [ref=e138]:
+            - listitem [ref=e139]:
+              - img [ref=e140]
+              - text: NIOT Campus, Pallikaranai, Chennai — 600100, Tamil Nadu, India
+            - listitem [ref=e143]:
+              - img [ref=e144]
+              - text: technothon@niot.res.in
+      - generic [ref=e149]:
+        - generic [ref=e150]: © 2026 National Institute of Ocean Technology.
+        - generic [ref=e151]: Content owned & maintained by NIOT.
+        - generic [ref=e152]: "Last reviewed: 07 July 2026."
+  - region "Notifications alt+T"

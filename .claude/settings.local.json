@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "allow": ["Bash(ls -la && echo \"---PARENT---\" && ls -la /e/Logimetrix/techathon)"]
+  }
+}

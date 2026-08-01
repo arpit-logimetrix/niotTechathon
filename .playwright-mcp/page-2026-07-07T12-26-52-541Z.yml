@@ -1,0 +1,165 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - generic [ref=f2e4]:
+      - link "Skip to main content" [ref=f2e5] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=f2e6]:
+        - generic [ref=f2e7]:
+          - img "State Emblem of India" [ref=f2e8]
+          - generic [ref=f2e9]:
+            - text: भारत सरकार|Government of India
+            - generic [ref=f2e10]: ·Ministry of Earth Sciences
+        - generic [ref=f2e11]:
+          - generic [ref=f2e12]: Text size
+          - generic [ref=f2e13]:
+            - button "Decrease text size" [ref=f2e14]: A-
+            - button "Default text size" [pressed] [ref=f2e15]: A
+            - button "Increase text size" [ref=f2e16]: A+
+    - banner [ref=f2e17]:
+      - generic [ref=f2e18]:
+        - link "Technothon Challenge 2026 — Innovation in Deep-Sea Mining Technologies Technothon Challenge NIOT · Ministry of Earth Sciences" [ref=f2e19] [cursor=pointer]:
+          - /url: /
+          - img "Technothon Challenge 2026 — Innovation in Deep-Sea Mining Technologies" [ref=f2e20]
+          - generic [ref=f2e21]:
+            - generic [ref=f2e22]: Technothon Challenge
+            - generic [ref=f2e23]: NIOT · Ministry of Earth Sciences
+        - navigation [ref=f2e24]:
+          - link "Home" [ref=f2e25] [cursor=pointer]:
+            - /url: /
+            - text: Home
+          - link "About" [ref=f2e26] [cursor=pointer]:
+            - /url: /about
+            - text: About
+          - link "Theme" [ref=f2e27] [cursor=pointer]:
+            - /url: /theme
+            - text: Theme
+          - link "Timeline" [ref=f2e28] [cursor=pointer]:
+            - /url: /timeline
+            - text: Timeline
+          - link "Guidelines" [ref=f2e29] [cursor=pointer]:
+            - /url: /guidelines
+            - text: Guidelines
+          - link "Prizes" [ref=f2e30] [cursor=pointer]:
+            - /url: /prizes
+            - text: Prizes
+          - link "FAQ" [ref=f2e31] [cursor=pointer]:
+            - /url: /faq
+            - text: FAQ
+          - link "Contact" [ref=f2e32] [cursor=pointer]:
+            - /url: /contact
+            - text: Contact
+          - link "Register" [ref=f2e33] [cursor=pointer]:
+            - /url: /register
+    - main [ref=f2e34]:
+      - generic [ref=f2e36]:
+        - generic [ref=f2e37]: Legal
+        - heading "Privacy Policy" [level=1] [ref=f2e38]
+      - generic [ref=f2e40]:
+        - generic [ref=f2e41]:
+          - img [ref=f2e42]
+          - generic [ref=f2e44]: Draft — pending legal review. This document is a working draft prepared to standard Government-of-India (GIGW) and DPDP Act, 2023 templates. It is not legally binding until reviewed and approved by NIOT / Ministry of Earth Sciences legal counsel.
+        - paragraph [ref=f2e45]: "Last updated: 07 July 2026"
+        - paragraph [ref=f2e47]: This Privacy Policy explains how the National Institute of Ocean Technology (NIOT), an autonomous institute under the Ministry of Earth Sciences, Government of India, collects, uses, stores and protects the personal data you provide when you register for or interact with the Technothon Challenge 2026. It is issued in accordance with the Digital Personal Data Protection Act, 2023 (DPDP Act).
+        - generic [ref=f2e48]:
+          - generic [ref=f2e49]:
+            - heading "1. Data we collect" [level=2] [ref=f2e50]
+            - list [ref=f2e52]:
+              - listitem [ref=f2e53]: "Team and participant details: team name, institution, category, and for each member — name, email address and affiliation."
+              - listitem [ref=f2e54]: "Team leader contact details: name, email address and phone number."
+              - listitem [ref=f2e55]: "Submission content: abstract title and abstract text."
+              - listitem [ref=f2e56]: Consent records and the timestamp of your submission.
+              - listitem [ref=f2e57]: "For organiser accounts: email address and authentication credentials (passwords are stored only as salted hashes by our authentication provider)."
+          - generic [ref=f2e58]:
+            - heading "2. Purpose and lawful basis" [level=2] [ref=f2e59]
+            - paragraph [ref=f2e61]: Your personal data is collected and processed solely to administer your participation in the Technothon Challenge — including evaluating submissions, communicating with teams, and announcing results. Processing is based on the consent you provide at the point of registration (DPDP Act, s.6). You may withdraw consent at any time; withdrawal will result in your registration being removed and your team becoming ineligible.
+          - generic [ref=f2e62]:
+            - heading "3. Storage, retention and location" [level=2] [ref=f2e63]
+            - paragraph [ref=f2e65]: Data is stored on managed database infrastructure and is retained only for the duration of the challenge and its evaluation. Registration data will be deleted at the close of Stage 2 evaluation unless a longer period is required by law. Access is restricted to authorised members of the organising committee.
+          - generic [ref=f2e66]:
+            - heading "4. Sharing and disclosure" [level=2] [ref=f2e67]
+            - paragraph [ref=f2e69]: We do not sell or rent your personal data. It is not shared with third parties except (a) service providers who process data on our behalf under contract, (b) where required by law or a competent authority, or (c) with your explicit consent.
+          - generic [ref=f2e70]:
+            - heading "5. Your rights (Data Principal rights)" [level=2] [ref=f2e71]
+            - paragraph [ref=f2e73]: Under the DPDP Act you have the right to access, correct, update, and erase your personal data, to withdraw consent, and to grievance redressal. To exercise any of these rights, write to the organising committee at technothon@niot.res.in.
+          - generic [ref=f2e74]:
+            - heading "6. Security" [level=2] [ref=f2e75]
+            - paragraph [ref=f2e77]: We apply reasonable technical and organisational safeguards — including row-level database access controls, encrypted transport (HTTPS), and role-based administrator access — to protect your data against unauthorised access, alteration or disclosure.
+          - generic [ref=f2e78]:
+            - heading "7. Grievance officer" [level=2] [ref=f2e79]
+            - paragraph [ref=f2e81]: For any concern regarding the processing of your personal data, contact the Grievance Officer, Technothon Organising Committee, NIOT, Pallikaranai, Chennai — 600100, or email technothon@niot.res.in. [Placeholder — the named Grievance Officer and contact are to be confirmed by NIOT.]
+          - generic [ref=f2e82]:
+            - heading "8. Changes to this policy" [level=2] [ref=f2e83]
+            - paragraph [ref=f2e85]: This policy may be updated to reflect changes in law or practice. The current version and its last-updated date are always published on this page.
+    - contentinfo [ref=f2e86]:
+      - generic [ref=f2e87]:
+        - generic [ref=f2e88]:
+          - generic [ref=f2e89]:
+            - img "Technothon Challenge 2026 logo" [ref=f2e90]
+            - generic [ref=f2e91]:
+              - generic [ref=f2e92]: Technothon Challenge 2026
+              - generic [ref=f2e93]: Sustainable Deep Sea Mining
+          - paragraph [ref=f2e94]: India's deep ocean mining Technothon — a national innovation challenge organised by the National Institute of Ocean Technology, an autonomous institute under the Ministry of Earth Sciences, Government of India.
+          - generic [ref=f2e95]:
+            - link "NIOT" [ref=f2e96] [cursor=pointer]:
+              - /url: https://www.niot.res.in
+              - text: NIOT
+              - img [ref=f2e97]
+            - link "Ministry of Earth Sciences" [ref=f2e101] [cursor=pointer]:
+              - /url: https://www.moes.gov.in
+              - text: Ministry of Earth Sciences
+              - img [ref=f2e102]
+            - link "India.gov.in" [ref=f2e106] [cursor=pointer]:
+              - /url: https://www.india.gov.in
+              - text: India.gov.in
+              - img [ref=f2e107]
+            - link "Open Government Data" [ref=f2e111] [cursor=pointer]:
+              - /url: https://www.data.gov.in
+              - text: Open Government Data
+              - img [ref=f2e112]
+        - generic [ref=f2e116]:
+          - generic [ref=f2e117]: Explore
+          - list [ref=f2e118]:
+            - listitem [ref=f2e119]:
+              - link "About the Challenge" [ref=f2e120] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f2e121]:
+              - link "Theme" [ref=f2e122] [cursor=pointer]:
+                - /url: /theme
+            - listitem [ref=f2e123]:
+              - link "Timeline" [ref=f2e124] [cursor=pointer]:
+                - /url: /timeline
+            - listitem [ref=f2e125]:
+              - link "Guidelines" [ref=f2e126] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=f2e127]:
+              - link "Prizes" [ref=f2e128] [cursor=pointer]:
+                - /url: /prizes
+        - generic [ref=f2e129]:
+          - generic [ref=f2e130]: Policies
+          - list [ref=f2e131]:
+            - listitem [ref=f2e132]:
+              - link "Privacy Policy" [ref=f2e133] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=f2e134]:
+              - link "Terms of Use" [ref=f2e135] [cursor=pointer]:
+                - /url: /terms
+            - listitem [ref=f2e136]:
+              - link "Accessibility" [ref=f2e137] [cursor=pointer]:
+                - /url: /accessibility
+            - listitem [ref=f2e138]:
+              - link "Copyright Policy" [ref=f2e139] [cursor=pointer]:
+                - /url: /copyright
+        - generic [ref=f2e140]:
+          - generic [ref=f2e141]: Contact
+          - list [ref=f2e142]:
+            - listitem [ref=f2e143]:
+              - img [ref=f2e144]
+              - text: NIOT Campus, Pallikaranai, Chennai — 600100, Tamil Nadu, India
+            - listitem [ref=f2e147]:
+              - img [ref=f2e148]
+              - text: technothon@niot.res.in
+      - generic [ref=f2e153]:
+        - generic [ref=f2e154]: © 2026 National Institute of Ocean Technology.
+        - generic [ref=f2e155]: Content owned & maintained by NIOT.
+        - generic [ref=f2e156]: "Last reviewed: 07 July 2026."
+  - region "Notifications alt+T"

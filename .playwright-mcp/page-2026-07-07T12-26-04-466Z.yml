@@ -1,0 +1,192 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - generic [ref=f1e4]:
+      - link "Skip to main content" [ref=f1e5] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=f1e6]:
+        - generic [ref=f1e7]:
+          - img "State Emblem of India" [ref=f1e8]
+          - generic [ref=f1e9]:
+            - text: भारत सरकार|Government of India
+            - generic [ref=f1e10]: ·Ministry of Earth Sciences
+        - generic [ref=f1e11]:
+          - generic [ref=f1e12]: Text size
+          - generic [ref=f1e13]:
+            - button "Decrease text size" [ref=f1e14]: A-
+            - button "Default text size" [pressed] [ref=f1e15]: A
+            - button "Increase text size" [ref=f1e16]: A+
+    - banner [ref=f1e17]:
+      - generic [ref=f1e18]:
+        - link "Technothon Challenge 2026 — Innovation in Deep-Sea Mining Technologies Technothon Challenge NIOT · Ministry of Earth Sciences" [ref=f1e19] [cursor=pointer]:
+          - /url: /
+          - img "Technothon Challenge 2026 — Innovation in Deep-Sea Mining Technologies" [ref=f1e20]
+          - generic [ref=f1e21]:
+            - generic [ref=f1e22]: Technothon Challenge
+            - generic [ref=f1e23]: NIOT · Ministry of Earth Sciences
+        - navigation [ref=f1e24]:
+          - link "Home" [ref=f1e25] [cursor=pointer]:
+            - /url: /
+            - text: Home
+          - link "About" [ref=f1e26] [cursor=pointer]:
+            - /url: /about
+            - text: About
+          - link "Theme" [ref=f1e27] [cursor=pointer]:
+            - /url: /theme
+            - text: Theme
+          - link "Timeline" [ref=f1e28] [cursor=pointer]:
+            - /url: /timeline
+            - text: Timeline
+          - link "Guidelines" [ref=f1e29] [cursor=pointer]:
+            - /url: /guidelines
+            - text: Guidelines
+          - link "Prizes" [ref=f1e30] [cursor=pointer]:
+            - /url: /prizes
+            - text: Prizes
+          - link "FAQ" [ref=f1e31] [cursor=pointer]:
+            - /url: /faq
+            - text: FAQ
+          - link "Contact" [ref=f1e32] [cursor=pointer]:
+            - /url: /contact
+            - text: Contact
+          - link "Register" [ref=f1e33] [cursor=pointer]:
+            - /url: /register
+    - main [ref=f1e34]:
+      - generic [ref=f1e36]:
+        - generic [ref=f1e37]: Registration
+        - heading "Register your team" [level=1] [ref=f1e38]
+        - paragraph [ref=f1e39]: All fields are mandatory. You'll receive a confirmation email upon submission.
+      - generic [ref=f1e42]:
+        - group "Team details" [ref=f1e43]:
+          - generic [ref=f1e44]: Team details
+          - generic [ref=f1e45]:
+            - generic [ref=f1e46]: "01"
+            - generic [ref=f1e47]: Team details
+          - generic [ref=f1e48]:
+            - text: Team name
+            - textbox "Team name" [ref=f1e49]
+          - generic [ref=f1e50]:
+            - text: Institution / Organisation
+            - textbox "Institution / Organisation" [ref=f1e51]
+          - generic [ref=f1e52]:
+            - text: Category
+            - combobox "Category" [ref=f1e53] [cursor=pointer]:
+              - img [ref=f1e54]
+            - combobox [ref=f1e56]
+        - group "Team leader" [ref=f1e57]:
+          - generic [ref=f1e58]: Team leader
+          - generic [ref=f1e59]:
+            - generic [ref=f1e60]: "02"
+            - generic [ref=f1e61]: Team leader
+          - generic [ref=f1e62]:
+            - text: Full name
+            - textbox "Full name" [ref=f1e63]
+          - generic [ref=f1e64]:
+            - text: Email address
+            - textbox "Email address" [ref=f1e65]
+          - generic [ref=f1e66]:
+            - text: Phone number
+            - textbox "Phone number" [ref=f1e67]
+        - group "Team members (1)" [ref=f1e68]:
+          - generic [ref=f1e69]: Team members (1)
+          - generic [ref=f1e70]:
+            - generic [ref=f1e71]: "03"
+            - generic [ref=f1e72]: Team members (1)
+          - generic [ref=f1e73]:
+            - generic [ref=f1e75]: Member 1
+            - generic [ref=f1e76]:
+              - textbox "Name" [ref=f1e78]
+              - textbox "Email" [ref=f1e80]
+              - textbox "Affiliation" [ref=f1e82]
+          - button "Add another member" [ref=f1e83]:
+            - img [ref=f1e84]
+            - text: Add another member
+        - group "Abstract" [ref=f1e85]:
+          - generic [ref=f1e86]: Abstract
+          - generic [ref=f1e87]:
+            - generic [ref=f1e88]: "04"
+            - generic [ref=f1e89]: Abstract
+          - generic [ref=f1e90]:
+            - text: Title
+            - textbox "Title" [ref=f1e91]
+          - generic [ref=f1e92]:
+            - text: Abstract text (300–500 words recommended)
+            - textbox "Abstract text (300–500 words recommended)" [ref=f1e93]
+            - generic [ref=f1e95]: 0/300 min
+        - generic [ref=f1e97]:
+          - checkbox [ref=f1e98] [cursor=pointer]
+          - checkbox
+          - generic [ref=f1e99] [cursor=pointer]: I consent to the processing of my personal data solely for the purposes of the Technothon Challenge, in accordance with the Digital Personal Data Protection Act, 2023. I confirm that all team members have agreed to this registration.
+        - button "Submit registration" [ref=f1e100] [cursor=pointer]
+    - contentinfo [ref=f1e101]:
+      - generic [ref=f1e102]:
+        - generic [ref=f1e103]:
+          - generic [ref=f1e104]:
+            - img "Technothon Challenge 2026 logo" [ref=f1e105]
+            - generic [ref=f1e106]:
+              - generic [ref=f1e107]: Technothon Challenge 2026
+              - generic [ref=f1e108]: Sustainable Deep Sea Mining
+          - paragraph [ref=f1e109]: India's deep ocean mining Technothon — a national innovation challenge organised by the National Institute of Ocean Technology, an autonomous institute under the Ministry of Earth Sciences, Government of India.
+          - generic [ref=f1e110]:
+            - link "NIOT" [ref=f1e111] [cursor=pointer]:
+              - /url: https://www.niot.res.in
+              - text: NIOT
+              - img [ref=f1e112]
+            - link "Ministry of Earth Sciences" [ref=f1e116] [cursor=pointer]:
+              - /url: https://www.moes.gov.in
+              - text: Ministry of Earth Sciences
+              - img [ref=f1e117]
+            - link "India.gov.in" [ref=f1e121] [cursor=pointer]:
+              - /url: https://www.india.gov.in
+              - text: India.gov.in
+              - img [ref=f1e122]
+            - link "Open Government Data" [ref=f1e126] [cursor=pointer]:
+              - /url: https://www.data.gov.in
+              - text: Open Government Data
+              - img [ref=f1e127]
+        - generic [ref=f1e131]:
+          - generic [ref=f1e132]: Explore
+          - list [ref=f1e133]:
+            - listitem [ref=f1e134]:
+              - link "About the Challenge" [ref=f1e135] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f1e136]:
+              - link "Theme" [ref=f1e137] [cursor=pointer]:
+                - /url: /theme
+            - listitem [ref=f1e138]:
+              - link "Timeline" [ref=f1e139] [cursor=pointer]:
+                - /url: /timeline
+            - listitem [ref=f1e140]:
+              - link "Guidelines" [ref=f1e141] [cursor=pointer]:
+                - /url: /guidelines
+            - listitem [ref=f1e142]:
+              - link "Prizes" [ref=f1e143] [cursor=pointer]:
+                - /url: /prizes
+        - generic [ref=f1e144]:
+          - generic [ref=f1e145]: Policies
+          - list [ref=f1e146]:
+            - listitem [ref=f1e147]:
+              - link "Privacy Policy" [ref=f1e148] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=f1e149]:
+              - link "Terms of Use" [ref=f1e150] [cursor=pointer]:
+                - /url: /terms
+            - listitem [ref=f1e151]:
+              - link "Accessibility" [ref=f1e152] [cursor=pointer]:
+                - /url: /accessibility
+            - listitem [ref=f1e153]:
+              - link "Copyright Policy" [ref=f1e154] [cursor=pointer]:
+                - /url: /copyright
+        - generic [ref=f1e155]:
+          - generic [ref=f1e156]: Contact
+          - list [ref=f1e157]:
+            - listitem [ref=f1e158]:
+              - img [ref=f1e159]
+              - text: NIOT Campus, Pallikaranai, Chennai — 600100, Tamil Nadu, India
+            - listitem [ref=f1e162]:
+              - img [ref=f1e163]
+              - text: technothon@niot.res.in
+      - generic [ref=f1e168]:
+        - generic [ref=f1e169]: © 2026 National Institute of Ocean Technology.
+        - generic [ref=f1e170]: Content owned & maintained by NIOT.
+        - generic [ref=f1e171]: "Last reviewed: 07 July 2026."
+  - region "Notifications alt+T"

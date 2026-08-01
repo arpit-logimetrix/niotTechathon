@@ -1,0 +1,210 @@
+[
+  {
+    "id": "ea699e22-86a8-495b-b442-5159de6abbb6",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "example@gmail.com",
+    "email_confirmed_at": "2026-07-31T10:19:02.816729Z",
+    "phone": "",
+    "confirmed_at": "2026-07-31T10:19:02.816729Z",
+    "last_sign_in_at": "2026-07-31T10:51:45.658905Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true
+    },
+    "identities": null,
+    "created_at": "2026-07-31T10:19:02.801946Z",
+    "updated_at": "2026-07-31T10:51:45.669293Z",
+    "is_anonymous": false
+  },
+  {
+    "id": "86ee6a6d-a716-4dc3-a26e-bd28640ac01c",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "technothon@niot.res.in",
+    "email_confirmed_at": "2026-07-31T05:27:25.932052Z",
+    "phone": "",
+    "confirmed_at": "2026-07-31T05:27:25.932052Z",
+    "last_sign_in_at": "2026-07-31T10:40:32.402474Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true,
+      "name": "test"
+    },
+    "identities": null,
+    "created_at": "2026-07-31T05:27:25.912872Z",
+    "updated_at": "2026-07-31T10:40:32.420293Z",
+    "is_anonymous": false
+  },
+  {
+    "id": "a43463e4-bccb-4efc-89fb-c04da04c8330",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "arpit.rai@gmail.com",
+    "email_confirmed_at": "2026-07-31T04:44:28.056843Z",
+    "phone": "",
+    "confirmed_at": "2026-07-31T04:44:28.056843Z",
+    "last_sign_in_at": "2026-07-31T10:41:36.1575Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true,
+      "name": "arpit"
+    },
+    "identities": null,
+    "created_at": "2026-07-31T04:44:28.035226Z",
+    "updated_at": "2026-07-31T10:41:36.160207Z",
+    "is_anonymous": false
+  },
+  {
+    "id": "05c4a427-d81b-4f71-90b5-94db1bdeeda0",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "john.doe@techinnovators.com",
+    "email_confirmed_at": "2026-07-31T04:22:40.39557Z",
+    "phone": "",
+    "confirmed_at": "2026-07-31T04:22:40.39557Z",
+    "last_sign_in_at": "2026-07-31T10:05:28.184416Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true
+    },
+    "identities": null,
+    "created_at": "2026-07-31T04:22:40.364153Z",
+    "updated_at": "2026-07-31T10:05:28.211193Z",
+    "is_anonymous": false
+  },
+  {
+    "id": "e9854331-99e7-4c5b-a3d0-f3d06f17d1aa",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "jasvinder.logimetrix@gmail.com",
+    "email_confirmed_at": "2026-07-30T09:59:53.306161Z",
+    "phone": "",
+    "confirmed_at": "2026-07-30T09:59:53.306161Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true,
+      "name": "Jasvinder"
+    },
+    "identities": null,
+    "created_at": "2026-07-30T09:59:53.273656Z",
+    "updated_at": "2026-07-30T09:59:53.311541Z",
+    "is_anonymous": false
+  },
+  {
+    "id": "9513d781-63d2-41ef-9416-f8ab6fce07f5",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "abc@xyz.com",
+    "email_confirmed_at": "2026-07-20T12:13:01.181649Z",
+    "phone": "",
+    "confirmed_at": "2026-07-20T12:13:01.181649Z",
+    "last_sign_in_at": "2026-07-20T12:13:04.489411Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true
+    },
+    "identities": null,
+    "created_at": "2026-07-20T12:13:01.129111Z",
+    "updated_at": "2026-07-20T12:13:04.512817Z",
+    "is_anonymous": false
+  },
+  {
+    "id": "f6bb0373-28e2-47c9-8109-a665cdb89604",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "test1@test.com",
+    "email_confirmed_at": "2026-07-16T17:47:51.654819Z",
+    "phone": "",
+    "confirmed_at": "2026-07-16T17:47:51.654819Z",
+    "last_sign_in_at": "2026-07-16T17:47:53.812519Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true
+    },
+    "identities": null,
+    "created_at": "2026-07-16T17:47:51.630038Z",
+    "updated_at": "2026-07-16T21:26:53.079193Z",
+    "is_anonymous": false
+  },
+  {
+    "id": "e2b9180e-53c1-4d82-bb14-145a37efb4d1",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "e2e.debug@example.com",
+    "email_confirmed_at": "2026-07-16T17:31:09.09236Z",
+    "phone": "",
+    "confirmed_at": "2026-07-16T17:31:09.09236Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true
+    },
+    "identities": null,
+    "created_at": "2026-07-16T17:31:09.039456Z",
+    "updated_at": "2026-07-16T17:31:09.09313Z",
+    "is_anonymous": false
+  },
+  {
+    "id": "d5e9fed2-bcca-4caf-ab49-92d71bf251ef",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "technothon.admin@niot.res.in",
+    "email_confirmed_at": "2026-07-15T07:35:13.270464Z",
+    "phone": "",
+    "confirmed_at": "2026-07-15T07:35:13.270464Z",
+    "last_sign_in_at": "2026-07-31T10:46:21.71697Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true
+    },
+    "identities": null,
+    "created_at": "2026-07-15T07:35:13.254053Z",
+    "updated_at": "2026-07-31T10:46:21.727447Z",
+    "is_anonymous": false
+  }
+]
