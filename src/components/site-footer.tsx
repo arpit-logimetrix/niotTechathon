@@ -4,7 +4,6 @@ import {
   MapPin,
   Phone,
   ExternalLink,
-  Download,
   Youtube,
   Linkedin,
   X,
@@ -33,14 +32,7 @@ const POLICIES = [
   { to: "/copyright", label: "Copyright Policy" },
 ] as const;
 
-// Downloadable resources. The PDF files are `public/` assets the client
-// uploads (a missing file 404s gracefully). "Terms & Conditions" points at the
-// existing /terms route.
-const DOWNLOADS = [
-  { href: "/downloads/poc-format.pdf", label: "PoC Format" },
-  { href: "/downloads/dpr-format.pdf", label: "DPR Format" },
-  { href: "/downloads/evaluation-criteria.pdf", label: "Evaluation Criteria" },
-] as const;
+
 
 const GOV_LINKS = [
   { href: "https://www.niot.res.in", label: "NIOT" },
@@ -76,7 +68,7 @@ const SOCIAL_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-on-dark/10 bg-[image:var(--gradient-deep)] text-on-dark">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-5 lg:px-8">
         <div className="lg:col-span-2">
           <div className="flex items-center gap-2.5">
             <img
@@ -161,33 +153,7 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div>
-          <div className="text-xs font-semibold uppercase tracking-widest text-on-dark/60">
-            Downloads
-          </div>
-          <ul className="mt-4 space-y-2 text-sm">
-            {DOWNLOADS.map((d) => (
-              <li key={d.href}>
-                <a
-                  href={d.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-on-dark/80 hover:text-accent"
-                >
-                  <Download className="h-3.5 w-3.5" /> {d.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <Link
-                to="/terms"
-                className="inline-flex items-center gap-1.5 text-on-dark/80 hover:text-accent"
-              >
-                <Download className="h-3.5 w-3.5" /> Terms &amp; Conditions
-              </Link>
-            </li>
-          </ul>
-        </div>
+
 
         <div>
           <div className="text-xs font-semibold uppercase tracking-widest text-on-dark/60">
