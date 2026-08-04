@@ -1,4 +1,5 @@
 import { withSupabase } from "@supabase/server";
+import { sendEmail } from "@/server/email";
 import type { FetchHandler } from "@/server/fetch-handler";
 import { organizationSchema, organizationProfileSchema } from "@/lib/portal/organization-schema";
 import { phase1Schema } from "@/lib/portal/phase1-schema";
@@ -176,6 +177,12 @@ const portalRegister: FetchHandler = withSupabase({ auth: "none" }, async (req, 
       { status: 500 },
     );
   }
+
+  await sendEmail({
+    to: v.email,
+    subject: "Welcome to Technothon 2026 - Registration Successful",
+    text: `Dear ${v.org_name},\n\nThank you for registering for Technothon 2026. Your organization profile has been successfully created.\n\nYou can now log in to the portal to submit your Phase I (PoC) proposal.\n\nRegards,\nThe Technothon Team`,
+  });
 
   return Response.json({ ok: true }, { status: 201 });
 });
