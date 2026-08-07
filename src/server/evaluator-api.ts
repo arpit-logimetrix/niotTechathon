@@ -1,7 +1,7 @@
 import { withSupabase } from "@supabase/server";
 import type { FetchHandler } from "@/server/fetch-handler";
 import { evaluationSchema } from "@/lib/portal/evaluation-schema";
-import { sendEmail } from "@/server/email";
+import { sendEmail } from "@/lib/mail-relay";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- ctx.supabaseAdmin isn't generic over our schema
 type AnySupabase = any;
@@ -137,7 +137,12 @@ const evaluatorRequestModification: FetchHandler = withSupabase({ auth: "user" }
       await sendEmail({
         to: orgData.email,
         subject: `Modifications requested for your application: ${subData.reference_no}`,
-        text: `Dear ${orgData.org_name},\n\nAn evaluator has requested modifications for your application ${subData.reference_no}.\n\nEvaluator Comments:\n${comments}\n\nPlease log in to your dashboard to edit and resubmit your application.`,
+        template: "modification-requested",
+        data: {
+          organization_name: orgData.org_name,
+          reference_no: subData.reference_no,
+          comments: comments,
+        }
       });
     }
   }
@@ -218,7 +223,12 @@ const evaluatorReject: FetchHandler = withSupabase({ auth: "user" }, async (req,
       await sendEmail({
         to: orgData.email,
         subject: `Update on your application: ${subData.reference_no}`,
-        text: `Dear ${orgData.org_name},\n\nYour application ${subData.reference_no} has been rejected by an evaluator for the following reason(s) and suggested improvements:\n\n${comments}\n\nYou may still update and resubmit your application from your dashboard before the participation end date.`,
+        template: "application-rejected",
+        data: {
+          organization_name: orgData.org_name,
+          reference_no: subData.reference_no,
+          comments: comments,
+        }
       });
     }
   }

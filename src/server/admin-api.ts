@@ -2,7 +2,7 @@ import { withSupabase } from "@supabase/server";
 import type { FetchHandler } from "@/server/fetch-handler";
 import { nameField, emailField } from "@/lib/validators";
 import { z } from "zod";
-import { sendEmail } from "@/server/email";
+import { sendEmail } from "@/lib/mail-relay";
 
 /**
  * Admin-only endpoints: create evaluator accounts, assign submissions to
@@ -251,22 +251,30 @@ const STAGE_FLAGS = {
   is_shortlisted: {
     table: "phase1_submissions",
     subject: (ref: string) => `Shortlisted for PoC presentation — ${ref}`,
-    body: (org: string, ref: string, message?: string) =>
-      `${org}, your proposal ${ref} has been shortlisted for the Proof of Concept presentation round of the Technothon 2026. ${
-        message ? `\n\nVenue / Schedule Details:\n${message}\n\n` : ""
-      }Details of the presentation schedule will follow.`,
+    template: "shortlisted-poc",
+    data: (org: string, ref: string, message?: string) => ({
+      organization_name: org,
+      reference_no: ref,
+      message: message || "",
+    }),
   },
   is_stage1_awardee: {
     table: "phase1_submissions",
     subject: (ref: string) => `Winner Selected for Stage I — ${ref}`,
-    body: (org: string, ref: string) =>
-      `Congratulations! ${org} has been selected as the Winner for Stage I (PoC) for the application ${ref}. You may now submit your Detailed Project Report (DPR) from your dashboard. Additionally, please submit your Bank Account Details securely via your dashboard. The Stage-I prize disbursement will be processed only after successful submission of your Bank Details and Cancelled Cheque.`,
+    template: "stage-one-winner",
+    data: (org: string, ref: string) => ({
+      organization_name: org,
+      reference_no: ref,
+    }),
   },
   is_stage2_awardee: {
     table: "phase2_submissions",
     subject: (ref: string) => `Winner Selected for Stage II — ${ref}`,
-    body: (org: string, ref: string) =>
-      `Congratulations! ${org} has been selected as the Winner for Stage II for the application ${ref}. NIOT will be in touch regarding the project agreement and milestone-wise fund release.`,
+    template: "stage-two-winner",
+    data: (org: string, ref: string) => ({
+      organization_name: org,
+      reference_no: ref,
+    }),
   },
 } as const;
 
@@ -356,7 +364,8 @@ const adminStageFlag: FetchHandler = withSupabase({ auth: "user" }, async (req, 
       await sendEmail({
         to: org.email,
         subject: spec.subject(updated.reference_no),
-        text: spec.body(org.org_name, updated.reference_no, message),
+        template: spec.template,
+        data: spec.data(org.org_name, updated.reference_no, message),
       });
     }
   }
@@ -421,13 +430,17 @@ const adminDprReminder: FetchHandler = withSupabase({ auth: "user" }, async (req
     return Response.json({ error: "No contact email on file." }, { status: 400 });
   }
 
-  const { sent } = await sendEmail({
+  const { success } = await sendEmail({
     to: org.email,
     subject: `Reminder — Detailed Project Report pending for ${sub.reference_no}`,
-    text: `${org.org_name}, your Detailed Project Report (DPR) for ${sub.reference_no} has not been submitted yet. The Stage-I award is released only after successful DPR submission. You can submit it from your dashboard.`,
+    template: "dpr-reminder",
+    data: {
+      organization_name: org.org_name,
+      reference_no: sub.reference_no,
+    }
   });
 
-  return Response.json({ ok: true, sent });
+  return Response.json({ ok: true, sent: success });
 });
 
 /**
