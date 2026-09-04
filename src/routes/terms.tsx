@@ -4,22 +4,22 @@ import { PolicyPage } from "@/components/policy-page";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Use — Technothon 2026" },
+      { title: "Terms and Conditions — Technothon 2026" },
       {
         name: "description",
         content:
-          "Terms of use, disclaimer and hyperlinking policy for the Technothon 2026 website, operated by NIOT.",
+          "Terms and conditions, evaluation policy, disclaimer and hyperlinking policy for the Technothon 2026 website, operated by NIOT.",
       },
     ],
   }),
   component: () => (
     <PolicyPage
       eyebrow="Legal"
-      title="Terms of Use"
-      updated="07 July 2026"
+      title="Terms and Conditions"
+      updated="04 September 2026"
       intro={
         <p>
-          These Terms of Use govern your access to and use of the Technothon 2026 website, operated
+          These Terms and Conditions govern your access to and use of the Technothon 2026 website, operated
           by the National Institute of Ocean Technology (NIOT). By using this website you agree to
           these terms. If you do not agree, please do not use the site.
         </p>
@@ -110,6 +110,20 @@ export const Route = createFileRoute("/terms")({
               Technology (NIOT), Chennai shall be final and binding on all participants. These terms
               are governed by the laws of India, and any disputes are subject to the exclusive
               jurisdiction of the courts at Chennai, Tamil Nadu.
+            </p>
+          ),
+        },
+        {
+          heading: "8. Selection of Proofs of Concept",
+          body: (
+            <p>
+              Selection of the submitted Proofs of Concept shall be based on the evaluation and
+              recommendation of the duly constituted Committee. A proposal will be considered for
+              selection only if it satisfactorily addresses the requirements of the relevant
+              problem statement and meets the prescribed evaluation criteria. If none of the
+              proposals are found to meet the requirements of the problem statement, NIOT shall
+              act in accordance with the recommendations and directions of the Committee. The
+              decision of the Committee shall be final and binding.
             </p>
           ),
         },

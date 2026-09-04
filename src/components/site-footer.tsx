@@ -27,7 +27,7 @@ const EXPLORE = [
 
 const POLICIES = [
   { to: "/privacy", label: "Privacy Policy" },
-  { to: "/terms", label: "Terms of Use" },
+  { to: "/terms", label: "Terms & Conditions" },
   { to: "/accessibility", label: "Accessibility" },
   { to: "/copyright", label: "Copyright Policy" },
 ] as const;

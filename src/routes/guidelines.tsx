@@ -259,8 +259,17 @@ function GuidelinesPage() {
             </Reveal>
 
             <Reveal delay={380}>
-              <Block title="General conditions">
-                <ul className="list-disc space-y-1.5 pl-5">
+              <Block title="Terms and conditions">
+                <ul className="list-disc space-y-2 pl-5">
+                  <li>
+                    Selection of the submitted Proofs of Concept shall be based on the evaluation
+                    and recommendation of the duly constituted Committee. A proposal will be
+                    considered for selection only if it satisfactorily addresses the requirements of
+                    the relevant problem statement and meets the prescribed evaluation criteria. If
+                    none of the proposals are found to meet the requirements of the problem
+                    statement, NIOT shall act in accordance with the recommendations and directions
+                    of the Committee. The decision of the Committee shall be final and binding.
+                  </li>
                   <li>
                     The decision of the Evaluation Committee / Jury at all stages is final and
                     binding.

@@ -59,7 +59,7 @@ before launch. Content is now aligned to the official challenge **SOP**.
 ## 4. Timeline (`/timeline`)
 
 - Live countdown + the 10-stage SOP process (as above), each as a numbered "dive-log" checkpoint.
-  **Per-stage dates are not shown — supply dates when confirmed ✍️.**
+  **Revised official dates:** PoC Registration Closes: 30 Sep 2026; Shortlist Announcement: 15 Oct 2026; In-person / Hybrid presentation: 23 Oct 2026; POC shortlist for ₹5L prize: 30 Oct 2026; DPR submission closes: 30 Nov 2026; Final winner announcement: 10 Dec 2026.
 
 ## 5. Guidelines (`/guidelines`)
 
