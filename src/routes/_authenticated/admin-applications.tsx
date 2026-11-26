@@ -12,7 +12,17 @@ import {
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Eye, Search, Download, Trophy, ShieldAlert, ListChecks, Bell, Trash2 } from "lucide-react";
+import {
+  Eye,
+  Search,
+  Download,
+  Trophy,
+  ShieldAlert,
+  ListChecks,
+  Bell,
+  Trash2,
+  FileText,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { psTheme, psShortLabel } from "@/lib/ps-theme";
 import { CountUp } from "@/components/count-up";
@@ -39,6 +49,12 @@ type Org = {
   org_name: string;
   email: string;
   org_type: string;
+  rep_name?: string;
+  designation?: string;
+  mobile?: string;
+  city?: string;
+  state?: string;
+  created_at?: string;
   cin: string;
   udyam_no: string;
   dpiit_no: string;
@@ -123,7 +139,11 @@ function AdminApplicationsPage() {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [evaluations, setEvaluations] = useState<Evaluation[]>([]);
   const [evaluators, setEvaluators] = useState<Evaluator[]>([]);
-  const [shortlistPrompt, setShortlistPrompt] = useState<{ submissionId: string, value: boolean, label: string } | null>(null);
+  const [shortlistPrompt, setShortlistPrompt] = useState<{
+    submissionId: string;
+    value: boolean;
+    label: string;
+  } | null>(null);
   const [venueMessage, setVenueMessage] = useState("");
   const [phase2, setPhase2] = useState<Phase2[]>([]);
   const [bank, setBank] = useState<Record<string, BankDetails>>({});
@@ -151,7 +171,7 @@ function AdminApplicationsPage() {
       db
         .from("organizations")
         .select(
-          "id, org_name, email, org_type, cin, udyam_no, dpiit_no, pan_no, pan_card_path, pan_card_name, incorporation_cert_path, incorporation_cert_name",
+          "id, org_name, email, org_type, rep_name, designation, mobile, city, state, created_at, cin, udyam_no, dpiit_no, pan_no, pan_card_path, pan_card_name, incorporation_cert_path, incorporation_cert_name",
         ),
       supabase.from("phase1_submissions").select("*"),
       supabase
@@ -167,10 +187,7 @@ function AdminApplicationsPage() {
         .select(
           "organization_id, account_holder_name, bank_name, account_number, ifsc_code, branch_name, proof_path, proof_name",
         ),
-      supabase
-        .from("submission_logs")
-        .select("*")
-        .order("created_at", { ascending: false }),
+      supabase.from("submission_logs").select("*").order("created_at", { ascending: false }),
     ]);
     const orgMap: Record<string, Org> = {};
     for (const o of (orgData ?? []) as Org[]) orgMap[o.id] = o;
@@ -224,7 +241,7 @@ function AdminApplicationsPage() {
               .join(" ")
               .toLowerCase()
               .includes(q)) &&
-          sub.status !== "rejected"
+          sub.status !== "rejected",
       )
       .sort((a, b) => {
         if (sortBy === "score") {
@@ -452,6 +469,750 @@ function AdminApplicationsPage() {
     toast.success("CSV export downloaded.");
   }
 
+  function exportPdf() {
+    const escape = (s: unknown) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    const formatOrgTypeBadge = (type?: string) => {
+      if (!type) return "";
+      const t = String(type).toLowerCase();
+      if (t.includes("startup")) {
+        return `<span class="badge badge-startup">STARTUP (DPIIT RECOGNIZED)</span>`;
+      }
+      if (t.includes("faculty") || t.includes("academic") || t.includes("professor")) {
+        return `<span class="badge badge-academic">FACULTY / ACADEMIC INSTITUTE</span>`;
+      }
+      if (t.includes("msme") || t.includes("industry")) {
+        return `<span class="badge badge-msme">INDUSTRY / MSME</span>`;
+      }
+      const label = t
+        .split("_")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ");
+      return `<span class="badge badge-msme">${escape(label.toUpperCase())}</span>`;
+    };
+
+    const formatOrgTypeSimple = (type?: string) => {
+      if (!type) return "Faculty / Academic Institute";
+      const t = String(type).toLowerCase();
+      if (t.includes("startup")) return "Startup (DPIIT Recognized)";
+      if (t.includes("msme") || t.includes("industry")) return "Industry / MSME";
+      return "Faculty / Academic Institute";
+    };
+
+    const formatDate = (dateStr?: string) => {
+      if (!dateStr) return "—";
+      try {
+        const d = new Date(dateStr);
+        const day = String(d.getDate()).padStart(2, "0");
+        const month = d.toLocaleString("en-US", { month: "short" });
+        const year = d.getFullYear();
+        let hours = d.getHours();
+        const minutes = String(d.getMinutes()).padStart(2, "0");
+        const ampm = hours >= 12 ? "pm" : "am";
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+        const hoursStr = String(hours).padStart(2, "0");
+        return `${day} ${month} ${year}, ${hoursStr}:${minutes} ${ampm}`;
+      } catch {
+        return dateStr;
+      }
+    };
+
+    const orgList = Object.values(orgs);
+    let startups = 0;
+    let academic = 0;
+    let msme = 0;
+    for (const o of orgList) {
+      const t = (o.org_type || "").toLowerCase();
+      if (t.includes("startup")) startups++;
+      else if (t.includes("faculty") || t.includes("academic") || t.includes("professor"))
+        academic++;
+      else msme++;
+    }
+
+    const ps1Subs = submissions.filter((s) => s.problem_statement === "ps1");
+    const ps2Subs = submissions.filter((s) => s.problem_statement === "ps2");
+
+    const submittingOrgIds = new Set(submissions.map((s) => s.organization_id));
+    const activeCount = submittingOrgIds.size;
+    const pendingCount = orgList.length - activeCount;
+    const activePercent = orgList.length > 0 ? Math.round((activeCount / orgList.length) * 100) : 0;
+
+    const orgSubmissions: Record<string, Submission[]> = {};
+    for (const s of submissions) {
+      if (!orgSubmissions[s.organization_id]) orgSubmissions[s.organization_id] = [];
+      orgSubmissions[s.organization_id].push(s);
+    }
+
+    const now = new Date();
+    const generatedStr = `${String(now.getDate()).padStart(2, "0")} ${now.toLocaleString("en-US", { month: "long" })} ${now.getFullYear()} at ${formatDate(now.toISOString()).split(", ")[1]} IST`;
+
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Technothon 2026 — Registration &amp; Submissions Dossier</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 12mm 10mm 12mm;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 8pt;
+      line-height: 1.35;
+      color: #0f172a;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 100%;
+      position: relative;
+      padding-bottom: 16px;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+    }
+    .header-table td {
+      vertical-align: middle;
+      padding: 0;
+    }
+    .header-logo {
+      height: 42px;
+      max-width: 50px;
+      object-fit: contain;
+    }
+    .header-center {
+      text-align: center;
+      padding: 0 8px;
+    }
+    .gov-title {
+      font-size: 6.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #475569;
+      margin: 0 0 1px 0;
+    }
+    .inst-title {
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: #003b73;
+      letter-spacing: 0.3px;
+      margin: 0 0 1px 0;
+    }
+    .event-title {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #0284c7;
+      margin: 0;
+    }
+
+    .dossier-banner {
+      background: #f0f7fd;
+      border: 1px solid #bce0fd;
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .banner-left h2 {
+      font-size: 9pt;
+      font-weight: 800;
+      color: #004080;
+      letter-spacing: 0.4px;
+      margin: 0 0 1px 0;
+    }
+    .banner-left p {
+      font-size: 6.8pt;
+      color: #4b6b94;
+      margin: 0;
+    }
+    .banner-right {
+      text-align: right;
+      font-size: 6.8pt;
+      color: #64748b;
+    }
+    .status-badge-verified {
+      color: #004080;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .dot-green {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      background: #16a34a;
+      border-radius: 50%;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #d0e3f5;
+      border-radius: 4px;
+      padding: 5px 4px;
+      text-align: center;
+    }
+    .metric-val {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #0284c7;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .metric-label {
+      font-size: 6.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #1e293b;
+    }
+    .metric-sub {
+      font-size: 5.8pt;
+      color: #64748b;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 7px 0 4px 0;
+    }
+    .section-title {
+      font-size: 8pt;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+    }
+    .accent-bar {
+      display: inline-block;
+      width: 3.5px;
+      height: 11px;
+      background: #003b73;
+      border-radius: 2px;
+      margin-right: 5px;
+    }
+    .section-meta {
+      font-size: 6.8pt;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.7pt;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    table.data-table th {
+      background: #0b2545;
+      color: #ffffff;
+      text-align: left;
+      padding: 4px 5px;
+      font-size: 6.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border: 1px solid #0b2545;
+    }
+    table.data-table td {
+      padding: 3.5px 5px;
+      border: 1px solid #e2e8f0;
+      vertical-align: middle;
+      color: #334155;
+    }
+    table.data-table tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 3.5px;
+      border-radius: 2.5px;
+      font-size: 5.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .badge-academic {
+      background: #ede9fe;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+    .badge-startup {
+      background: #e0f2fe;
+      color: #0284c7;
+      border: 1px solid #bae6fd;
+    }
+    .badge-msme {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .badge-submitted {
+      background: #dcfce7;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+      font-weight: 800;
+    }
+    .badge-pending {
+      background: #fef3c7;
+      color: #d97706;
+      border: 1px solid #fde68a;
+      font-weight: 800;
+    }
+    .badge-ps1 {
+      background: #e0f2fe;
+      color: #0284c7;
+      border: 1px solid #bae6fd;
+      font-weight: 800;
+      font-size: 5.8pt;
+    }
+    .badge-ps2 {
+      background: #ede9fe;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+      font-weight: 800;
+      font-size: 5.8pt;
+    }
+
+    .reg-date {
+      font-size: 5.8pt;
+      color: #94a3b8;
+      margin-top: 1px;
+      line-height: 1.15;
+    }
+
+    .page2-header-table {
+      margin-bottom: 3px !important;
+    }
+    .page2-header-logo {
+      height: 32px !important;
+      max-width: 42px !important;
+    }
+    .page2-section-bar {
+      margin: 4px 0 2px 0 !important;
+    }
+    table.page2-table {
+      font-size: 5.6pt !important;
+      line-height: 1.12 !important;
+      margin-bottom: 3px !important;
+    }
+    table.page2-table th {
+      padding: 2.5px 3.5px !important;
+      font-size: 5.4pt !important;
+    }
+    table.page2-table td {
+      padding: 1.8px 3.5px !important;
+    }
+    table.page2-table .sub-item-line {
+      margin-bottom: 1px !important;
+      line-height: 1.1 !important;
+    }
+    table.page2-table .badge {
+      padding: 0.5px 3px !important;
+      font-size: 5.2pt !important;
+    }
+    table.page2-table .badge-submitted {
+      font-size: 6.5pt !important;
+      padding: 1px 5px !important;
+    }
+    table.page2-table .sub-ref {
+      font-size: 5.6pt !important;
+    }
+    table.page2-table .sub-title-text {
+      font-size: 5.6pt !important;
+    }
+
+    .page-footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 4px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 6.2pt;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page">
+    <table class="header-table">
+      <tr>
+        <td style="width: 60px; text-align: left;">
+          <img src="/images/niot/niot-logo.png" class="header-logo" alt="NIOT Logo" />
+        </td>
+        <td class="header-center">
+          <div class="gov-title">GOVERNMENT OF INDIA · MINISTRY OF EARTH SCIENCES</div>
+          <div class="inst-title">NATIONAL INSTITUTE OF OCEAN TECHNOLOGY</div>
+          <div class="event-title">Technothon Challenge 2026 — Deep Ocean Mission</div>
+        </td>
+        <td style="width: 60px; text-align: right;">
+          <img src="/logo.png" class="header-logo" alt="Technothon Logo" />
+        </td>
+      </tr>
+    </table>
+
+    <div class="dossier-banner">
+      <div class="banner-left">
+        <h2>TECHNOTHON 2026 — REGISTRATION &amp; SUBMISSIONS DOSSIER</h2>
+        <p>Official Status Report: Registered Organizations &amp; Phase I Problem Statements</p>
+      </div>
+      <div class="banner-right">
+        <div>Generated: ${escape(generatedStr)}</div>
+        <div class="status-badge-verified"><span class="dot-green"></span>Status: Live Portal Data (Verified)</div>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">${orgList.length}</div>
+        <div class="metric-label">REGISTERED ORGS</div>
+        <div class="metric-sub">${startups} Startups · ${academic} Academic · ${msme} MSME</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">${submissions.length}</div>
+        <div class="metric-label">TOTAL SUBMISSIONS</div>
+        <div class="metric-sub">Phase I Problem Proposals</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">${ps1Subs.length} / ${ps2Subs.length}</div>
+        <div class="metric-label">PS-1 VS PS-2</div>
+        <div class="metric-sub">${ps1Subs.length} Riser · ${ps2Subs.length} Riserless</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">${activeCount} / ${orgList.length}</div>
+        <div class="metric-label">ACTIVE SUBMITTING ORGS</div>
+        <div class="metric-sub">${activeCount} Submitted (${activePercent}%) · ${pendingCount} Pending</div>
+      </div>
+    </div>
+
+    <div class="section-bar">
+      <div class="section-title">
+        <span class="accent-bar"></span>
+        1. Registered Organizations Details
+      </div>
+      <div class="section-meta">${orgList.length} Total Organizations Registered</div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 26px; text-align: center;">#</th>
+          <th style="width: 27%;">ORGANIZATION NAME &amp; TYPE</th>
+          <th style="width: 20%;">REPRESENTATIVE &amp; DESIGNATION</th>
+          <th style="width: 23%;">CONTACT DETAILS</th>
+          <th style="width: 15%;">LOCATION</th>
+          <th style="width: 15%; text-align: center;">STATUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${orgList
+          .map((org, index) => {
+            const orgSubs = orgSubmissions[org.id] || [];
+            const subCount = orgSubs.length;
+            const regDateFormatted = formatDate(org.created_at);
+            const regDateParts = regDateFormatted.split(", ");
+
+            return `<tr>
+              <td style="text-align: center; font-weight: 700;">${index + 1}</td>
+              <td>
+                <div style="font-weight: 700; color: #0f172a; line-height: 1.25;">${escape(org.org_name)}</div>
+                <div style="margin-top: 3px;">${formatOrgTypeBadge(org.org_type)}</div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #1e293b;">${escape(org.rep_name || "—")}</div>
+                <div style="color: #64748b; font-size: 6.5pt; margin-top: 1px;">${escape(org.designation || "—")}</div>
+              </td>
+              <td>
+                <div style="color: #0284c7; word-break: break-all;">${escape(org.email || "—")}</div>
+                <div style="color: #475569; font-size: 6.5pt; margin-top: 1px;">${escape(org.mobile || "—")}</div>
+              </td>
+              <td>
+                <div style="font-weight: 600; color: #1e293b;">${escape(org.city || "—")}</div>
+                <div style="color: #64748b; font-size: 6.5pt;">${escape(org.state || "—")}</div>
+              </td>
+              <td style="text-align: center;">
+                ${
+                  subCount > 0
+                    ? `<span class="badge badge-submitted">${subCount} SUBMITTED</span>`
+                    : `<span class="badge badge-pending">PENDING</span>`
+                }
+                <div class="reg-date">Reg: ${escape(regDateParts[0])},<br/>${escape(regDateParts[1] || "")}</div>
+              </td>
+            </tr>`;
+          })
+          .join("")}
+      </tbody>
+    </table>
+
+    <div class="page-footer">
+      <div>National Institute of Ocean Technology (NIOT), Chennai · Deep Ocean Mission</div>
+      <div>Page 1 of 2</div>
+      <div>Confidential · Official Use Only</div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page">
+    <table class="header-table page2-header-table">
+      <tr>
+        <td style="width: 60px; text-align: left;">
+          <img src="/images/niot/niot-logo.png" class="header-logo page2-header-logo" alt="NIOT Logo" />
+        </td>
+        <td class="header-center">
+          <div class="gov-title">GOVERNMENT OF INDIA · MINISTRY OF EARTH SCIENCES</div>
+          <div class="inst-title" style="font-size: 11.5pt; margin: 0;">NATIONAL INSTITUTE OF OCEAN TECHNOLOGY</div>
+          <div class="event-title" style="font-size: 7.5pt;">Technothon 2026 — Problem Statement Submissions Dossier</div>
+        </td>
+        <td style="width: 60px; text-align: right;">
+          <img src="/logo.png" class="header-logo page2-header-logo" alt="Technothon Logo" />
+        </td>
+      </tr>
+    </table>
+
+    <div class="section-bar page2-section-bar">
+      <div class="section-title">
+        <span class="accent-bar"></span>
+        2. Organizations That Have Submitted Problem Statements
+      </div>
+      <div class="section-meta">${activeCount} Submitting Organizations (${submissions.length} Total Proposals)</div>
+    </div>
+
+    <table class="data-table page2-table">
+      <thead>
+        <tr>
+          <th style="width: 24px; text-align: center;">#</th>
+          <th style="width: 26%;">SUBMITTING ORGANIZATION</th>
+          <th style="width: 20%;">LEAD REPRESENTATIVE</th>
+          <th style="width: 10%; text-align: center;">TOTAL PROPOSALS</th>
+          <th style="width: 44%;">SUBMITTED PROBLEM STATEMENT PROPOSALS</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${orgList
+          .filter((o) => (orgSubmissions[o.id] || []).length > 0)
+          .map((org, idx) => {
+            const orgSubs = orgSubmissions[org.id] || [];
+            return `<tr>
+              <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
+              <td>
+                <div style="font-weight: 700; color: #0f172a;">${escape(org.org_name)}</div>
+                <div style="color: #64748b; font-size: 5.8pt;">${escape(org.city || "")}${org.city && org.state ? ", " : ""}${escape(org.state || "")}</div>
+                <div style="margin-top: 1px;">${formatOrgTypeBadge(org.org_type)}</div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #1e293b;">${escape(org.rep_name || "—")}</div>
+                <div style="color: #0284c7; font-size: 5.8pt;">${escape(org.email || "—")}</div>
+              </td>
+              <td style="text-align: center; vertical-align: middle;">
+                <span class="badge badge-submitted">${orgSubs.length}</span>
+              </td>
+              <td>
+                ${orgSubs
+                  .map((s) => {
+                    const isPs1 = s.problem_statement === "ps1";
+                    return `<div class="sub-item-line">
+                      <span class="badge ${isPs1 ? "badge-ps1" : "badge-ps2"}">${isPs1 ? "PS1" : "PS2"}</span>
+                      <span class="sub-ref">${escape(s.reference_no)}</span>
+                      <span class="sub-title-text">${escape(s.proposal_title)}</span>
+                    </div>`;
+                  })
+                  .join("")}
+              </td>
+            </tr>`;
+          })
+          .join("")}
+      </tbody>
+    </table>
+
+    <div class="section-bar page2-section-bar">
+      <div class="section-title">
+        <span class="accent-bar"></span>
+        3A. Problem Statement 1 (PS-1) Submissions — Vertical Riser Transport
+      </div>
+      <div class="section-meta">${ps1Subs.length} Proposals Submitted</div>
+    </div>
+
+    <table class="data-table page2-table">
+      <thead>
+        <tr>
+          <th style="width: 24px; text-align: center;">#</th>
+          <th style="width: 17%;">REFERENCE NO</th>
+          <th style="width: 45%;">PROPOSAL TITLE</th>
+          <th style="width: 22%;">SUBMITTING ORGANIZATION</th>
+          <th style="width: 16%;">LEAD APPLICANT</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${ps1Subs
+          .map((sub, idx) => {
+            const org = orgs[sub.organization_id];
+            return `<tr>
+              <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
+              <td>
+                <div style="font-weight: 700; color: #0f172a;">${escape(sub.reference_no)}</div>
+                <div style="margin-top: 1px;"><span class="badge badge-ps1">PS-1</span></div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #0f172a; line-height: 1.2;">${escape(sub.proposal_title)}</div>
+                <div style="font-size: 5.6pt; color: #16a34a; font-weight: 700; margin-top: 1px;">
+                  Submitted: ${formatDate(sub.created_at)} · Status: ${escape((sub.status || "SUBMITTED").toUpperCase())}
+                </div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #0f172a;">${escape(org?.org_name || "—")}</div>
+                <div style="color: #64748b; font-size: 5.8pt;">${escape(org?.city || "")}${org?.city && org?.state ? ", " : ""}${escape(org?.state || "")}</div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #1e293b;">${escape(sub.lead_applicant_name || org?.rep_name || "—")}</div>
+                <div style="color: #64748b; font-size: 5.8pt;">${formatOrgTypeSimple(org?.org_type)}</div>
+              </td>
+            </tr>`;
+          })
+          .join("")}
+      </tbody>
+    </table>
+
+    <div class="section-bar page2-section-bar">
+      <div class="section-title">
+        <span class="accent-bar"></span>
+        3B. Problem Statement 2 (PS-2) Submissions — Riserless Mining System
+      </div>
+      <div class="section-meta">${ps2Subs.length} Proposals Submitted</div>
+    </div>
+
+    <table class="data-table page2-table">
+      <thead>
+        <tr>
+          <th style="width: 24px; text-align: center;">#</th>
+          <th style="width: 17%;">REFERENCE NO</th>
+          <th style="width: 45%;">PROPOSAL TITLE</th>
+          <th style="width: 22%;">SUBMITTING ORGANIZATION</th>
+          <th style="width: 16%;">LEAD APPLICANT</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${ps2Subs
+          .map((sub, idx) => {
+            const org = orgs[sub.organization_id];
+            return `<tr>
+              <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
+              <td>
+                <div style="font-weight: 700; color: #0f172a;">${escape(sub.reference_no)}</div>
+                <div style="margin-top: 1px;"><span class="badge badge-ps2">PS-2</span></div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #0f172a; line-height: 1.2;">${escape(sub.proposal_title)}</div>
+                <div style="font-size: 5.6pt; color: #16a34a; font-weight: 700; margin-top: 1px;">
+                  Submitted: ${formatDate(sub.created_at)} · Status: ${escape((sub.status || "SUBMITTED").toUpperCase())}
+                </div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #0f172a;">${escape(org?.org_name || "—")}</div>
+                <div style="color: #64748b; font-size: 5.8pt;">${escape(org?.city || "")}${org?.city && org?.state ? ", " : ""}${escape(org?.state || "")}</div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #1e293b;">${escape(sub.lead_applicant_name || org?.rep_name || "—")}</div>
+                <div style="color: #64748b; font-size: 5.8pt;">${formatOrgTypeSimple(org?.org_type)}</div>
+              </td>
+            </tr>`;
+          })
+          .join("")}
+      </tbody>
+    </table>
+
+    <div class="page-footer">
+      <div>National Institute of Ocean Technology (NIOT), Chennai · Deep Ocean Mission</div>
+      <div>Page 2 of 2</div>
+      <div>Confidential · Official Use Only</div>
+    </div>
+  </div>
+
+</body>
+</html>`;
+
+    toast.info("Generating PDF print preview...");
+
+    // Use a hidden iframe to print without being blocked by popup blockers
+    const frameId = "technothon-pdf-print-frame";
+    const existing = document.getElementById(frameId);
+    if (existing) existing.remove();
+
+    const frame = document.createElement("iframe");
+    frame.id = frameId;
+    frame.style.position = "fixed";
+    frame.style.right = "0";
+    frame.style.bottom = "0";
+    frame.style.width = "0";
+    frame.style.height = "0";
+    frame.style.border = "none";
+    frame.style.visibility = "hidden";
+
+    document.body.appendChild(frame);
+
+    const frameDoc = frame.contentWindow?.document;
+    if (!frameDoc) {
+      toast.error("Could not initialize PDF print frame.");
+      return;
+    }
+
+    frameDoc.open();
+    frameDoc.write(html);
+    frameDoc.close();
+
+    // Ensure all images are loaded before printing
+    setTimeout(() => {
+      try {
+        frame.contentWindow?.focus();
+        frame.contentWindow?.print();
+        toast.success("Print dialog opened. Select 'Save as PDF' to save.");
+      } catch (err) {
+        console.error("Print error:", err);
+        toast.error("Could not trigger browser print dialog.");
+      }
+    }, 500);
+  }
+
   async function downloadFile(submissionId: string, path: string) {
     const ok = await withSession(async (token) => {
       const res = await fetch(
@@ -503,6 +1264,12 @@ function AdminApplicationsPage() {
           </div>
           <div className="flex gap-2">
             <button
+              onClick={exportPdf}
+              className="btn-glow inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+            >
+              <FileText className="h-4 w-4" /> Export PDF
+            </button>
+            <button
               onClick={exportCsv}
               className="btn-glow inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5"
             >
@@ -550,8 +1317,18 @@ function AdminApplicationsPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="latest" className="text-xs font-semibold uppercase tracking-widest">Latest first</SelectItem>
-                  <SelectItem value="score" className="text-xs font-semibold uppercase tracking-widest">Ranked by avg score</SelectItem>
+                  <SelectItem
+                    value="latest"
+                    className="text-xs font-semibold uppercase tracking-widest"
+                  >
+                    Latest first
+                  </SelectItem>
+                  <SelectItem
+                    value="score"
+                    className="text-xs font-semibold uppercase tracking-widest"
+                  >
+                    Ranked by avg score
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -626,8 +1403,13 @@ function AdminApplicationsPage() {
                             .filter((e) => e.submission_id === sub.id && e.status === "submitted")
                             .map((e) => (
                               <div key={e.id} className="text-[11px] text-muted-foreground">
-                                {evaluators.find((ev) => ev.id === e.evaluator_id)?.email?.split("@")[0] ?? "evaluator"}:{" "}
-                                <span className="font-medium text-foreground">{e.weighted_total}</span>
+                                {evaluators
+                                  .find((ev) => ev.id === e.evaluator_id)
+                                  ?.email?.split("@")[0] ?? "evaluator"}
+                                :{" "}
+                                <span className="font-medium text-foreground">
+                                  {e.weighted_total}
+                                </span>
                               </div>
                             ))}
                         </div>
@@ -676,12 +1458,9 @@ function AdminApplicationsPage() {
               // can show a live counter and disable the button when the SOP
               // cap of 4 per PS is reached.
               const stage1CountForPs = submissions.filter(
-                (s) =>
-                  s.problem_statement === selected.problem_statement &&
-                  s.is_stage1_awardee,
+                (s) => s.problem_statement === selected.problem_statement && s.is_stage1_awardee,
               ).length;
-              const stage1CapReached =
-                stage1CountForPs >= 4 && !selected.is_stage1_awardee;
+              const stage1CapReached = stage1CountForPs >= 4 && !selected.is_stage1_awardee;
               return (
                 <div className="mt-4 flex flex-wrap items-start gap-2">
                   <FlagButton
@@ -691,14 +1470,18 @@ function AdminApplicationsPage() {
                     onClick={() => {
                       if (!selected.is_shortlisted) {
                         setVenueMessage("");
-                        setShortlistPrompt({ submissionId: selected.id, value: true, label: "shortlisted for the PoC presentation" });
+                        setShortlistPrompt({
+                          submissionId: selected.id,
+                          value: true,
+                          label: "shortlisted for the PoC presentation",
+                        });
                       } else {
                         setStageFlag(
                           selected.id,
                           "is_shortlisted",
                           false,
                           "shortlisted for the PoC presentation",
-                        )
+                        );
                       }
                     }}
                   />
@@ -718,10 +1501,12 @@ function AdminApplicationsPage() {
                         )
                       }
                     />
-                    <span className={cn(
-                      "text-[10px] font-semibold tracking-widest uppercase",
-                      stage1CountForPs >= 4 ? "text-destructive" : "text-muted-foreground",
-                    )}>
+                    <span
+                      className={cn(
+                        "text-[10px] font-semibold tracking-widest uppercase",
+                        stage1CountForPs >= 4 ? "text-destructive" : "text-muted-foreground",
+                      )}
+                    >
                       {stage1CountForPs}/4 awardees · {selected.problem_statement.toUpperCase()}
                     </span>
                   </div>
@@ -909,10 +1694,15 @@ function AdminApplicationsPage() {
                   {evaluations
                     .filter((e) => e.submission_id === selected.id)
                     .map((e) => (
-                      <li key={e.id} className="flex items-center justify-between text-sm text-foreground">
+                      <li
+                        key={e.id}
+                        className="flex items-center justify-between text-sm text-foreground"
+                      >
                         <span>
-                          {evaluators.find((ev) => ev.id === e.evaluator_id)?.email ?? e.evaluator_id}{" "}
-                          — {e.status === "submitted" ? `${e.weighted_total}/100` : "not yet scored"}
+                          {evaluators.find((ev) => ev.id === e.evaluator_id)?.email ??
+                            e.evaluator_id}{" "}
+                          —{" "}
+                          {e.status === "submitted" ? `${e.weighted_total}/100` : "not yet scored"}
                         </span>
                         <button
                           onClick={() => removeEvaluatorAssignment(selected, e.evaluator_id)}
@@ -928,7 +1718,9 @@ function AdminApplicationsPage() {
                   )}
                 </ul>
                 {(() => {
-                  const assignedCount = evaluations.filter((e) => e.submission_id === selected.id).length;
+                  const assignedCount = evaluations.filter(
+                    (e) => e.submission_id === selected.id,
+                  ).length;
                   if (assignedCount >= 3) {
                     return (
                       <div className="mt-3 text-xs font-semibold text-muted-foreground">
@@ -1009,25 +1801,38 @@ function AdminApplicationsPage() {
           <DialogHeader>
             <DialogTitle>Shortlist for PoC</DialogTitle>
             <DialogDescription>
-              Provide the venue and schedule details for the Stage I (PoC) presentation. This information will be sent to the applicant via email.
+              Provide the venue and schedule details for the Stage I (PoC) presentation. This
+              information will be sent to the applicant via email.
             </DialogDescription>
           </DialogHeader>
           <div className="py-4">
-            <Textarea 
-              placeholder="e.g. The presentation will be held on August 15, 2026 at NIOT Main Campus, Seminar Hall 2." 
+            <Textarea
+              placeholder="e.g. The presentation will be held on August 15, 2026 at NIOT Main Campus, Seminar Hall 2."
               value={venueMessage}
               onChange={(e) => setVenueMessage(e.target.value)}
               rows={4}
             />
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setShortlistPrompt(null)}>Cancel</Button>
-            <Button onClick={() => {
-              if (shortlistPrompt) {
-                setStageFlag(shortlistPrompt.submissionId, "is_shortlisted", shortlistPrompt.value, shortlistPrompt.label, venueMessage);
-                setShortlistPrompt(null);
-              }
-            }}>Confirm Shortlist</Button>
+            <Button variant="outline" onClick={() => setShortlistPrompt(null)}>
+              Cancel
+            </Button>
+            <Button
+              onClick={() => {
+                if (shortlistPrompt) {
+                  setStageFlag(
+                    shortlistPrompt.submissionId,
+                    "is_shortlisted",
+                    shortlistPrompt.value,
+                    shortlistPrompt.label,
+                    venueMessage,
+                  );
+                  setShortlistPrompt(null);
+                }
+              }}
+            >
+              Confirm Shortlist
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

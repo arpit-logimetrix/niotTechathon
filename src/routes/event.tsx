@@ -79,7 +79,7 @@ function EventPage() {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                {E.streamUrl ? (
+                {E.streamUrl && (
                   <a
                     href={E.streamUrl}
                     target="_blank"
@@ -89,14 +89,6 @@ function EventPage() {
                   >
                     Join the live stream <ArrowRight className="h-4 w-4" />
                   </a>
-                ) : (
-                  <Link
-                    to="/register"
-                    onMouseMove={handleGlow}
-                    className="btn-glow inline-flex items-center gap-2 rounded-sm bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg transition-transform hover:-translate-y-0.5"
-                  >
-                    Register your team <ArrowRight className="h-4 w-4" />
-                  </Link>
                 )}
                 <Link
                   to="/theme"

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_evaluator")({
   ssr: false,
   beforeLoad: async () => {
     const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) throw redirect({ to: "/login" });
+    if (error || !data.user) throw redirect({ to: "/" });
 
     const { data: roles } = await supabase
       .from("user_roles")

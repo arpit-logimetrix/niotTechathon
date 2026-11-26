@@ -5,7 +5,7 @@ export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async () => {
     const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) throw redirect({ to: "/login" });
+    if (error || !data.user) throw redirect({ to: "/" });
 
     // Explicit role check against user_roles (readable for one's own rows via
     // RLS). RLS on `registrations` is the actual enforcement — a non-admin

@@ -1,11 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { AlertTriangle, CalendarDays } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site-layout";
 import { DeepSection } from "@/components/deep-section";
 import { Reveal } from "@/components/reveal";
-import { Countdown } from "@/components/countdown";
 import { StageFlow } from "@/components/stage-flow";
-import { handleGlow } from "@/lib/utils";
 import { IMPORTANT_DATES, MILESTONE_DATE_FORMAT } from "@/lib/milestones";
 
 export const Route = createFileRoute("/timeline")({
@@ -37,8 +35,20 @@ function TimelinePage() {
 
       <DeepSection>
         <section className="relative mx-auto max-w-5xl px-4 py-16 lg:px-8 lg:py-20">
-          <Reveal className="mb-12 max-w-md">
-            <Countdown />
+          <Reveal className="mb-12">
+            <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-5 backdrop-blur-sm sm:p-6">
+              <div className="flex items-start gap-3.5">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-destructive">
+                    Notice of Termination
+                  </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-on-dark/95 sm:text-base font-medium">
+                    The Technothon is being terminated in the absence of adequate participation and non-receipt of innovative, feasible and scalable solutions to the proposed technical challenges.
+                  </p>
+                </div>
+              </div>
+            </div>
           </Reveal>
 
           {/* ── Important Dates ── */}
@@ -123,17 +133,6 @@ function TimelinePage() {
           </Reveal>
 
           <StageFlow />
-
-          <Reveal delay={200} className="mt-14 flex flex-wrap items-center gap-4">
-            <Link
-              to="/register"
-              onMouseMove={handleGlow}
-              className="btn-glow group inline-flex items-center gap-2 rounded-sm bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg transition-transform hover:-translate-y-0.5"
-            >
-              Register your team{" "}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </Reveal>
         </section>
       </DeepSection>
     </SiteLayout>

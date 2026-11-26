@@ -21,14 +21,14 @@ export const Route = createFileRoute("/_portal")({
   ssr: false,
   beforeLoad: async () => {
     const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) throw redirect({ to: "/login" });
+    if (error || !data.user) throw redirect({ to: "/" });
 
     const { data: org } = await supabase
       .from("organizations")
       .select("id")
       .eq("user_id", data.user.id)
       .maybeSingle();
-    if (!org) throw redirect({ to: "/login" });
+    if (!org) throw redirect({ to: "/" });
 
     return { user: data.user };
   },

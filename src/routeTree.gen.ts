@@ -12,16 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as ThemeRouteImport } from './routes/theme'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as RegisterRouteImport } from './routes/register'
 import { Route as PrizesRouteImport } from './routes/prizes'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as GuidelinesRouteImport } from './routes/guidelines'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as EventRouteImport } from './routes/event'
 import { Route as CopyrightRouteImport } from './routes/copyright'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as PortalRouteRouteImport } from './routes/_portal/route'
@@ -50,11 +47,6 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrizesRoute = PrizesRouteImport.update({
   id: '/prizes',
   path: '/prizes',
@@ -63,11 +55,6 @@ const PrizesRoute = PrizesRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuidelinesRoute = GuidelinesRouteImport.update({
@@ -93,11 +80,6 @@ const CopyrightRoute = CopyrightRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccessibilityRoute = AccessibilityRouteImport.update({
@@ -164,16 +146,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
-  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/copyright': typeof CopyrightRoute
   '/event': typeof EventRoute
   '/faq': typeof FaqRoute
   '/guidelines': typeof GuidelinesRoute
-  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/prizes': typeof PrizesRoute
-  '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/theme': typeof ThemeRoute
   '/timeline': typeof TimelineRoute
@@ -188,16 +167,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
-  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/copyright': typeof CopyrightRoute
   '/event': typeof EventRoute
   '/faq': typeof FaqRoute
   '/guidelines': typeof GuidelinesRoute
-  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/prizes': typeof PrizesRoute
-  '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/theme': typeof ThemeRoute
   '/timeline': typeof TimelineRoute
@@ -216,16 +192,13 @@ export interface FileRoutesById {
   '/_portal': typeof PortalRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
-  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/copyright': typeof CopyrightRoute
   '/event': typeof EventRoute
   '/faq': typeof FaqRoute
   '/guidelines': typeof GuidelinesRoute
-  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
   '/prizes': typeof PrizesRoute
-  '/register': typeof RegisterRoute
   '/terms': typeof TermsRoute
   '/theme': typeof ThemeRoute
   '/timeline': typeof TimelineRoute
@@ -242,16 +215,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
-    | '/auth'
     | '/contact'
     | '/copyright'
     | '/event'
     | '/faq'
     | '/guidelines'
-    | '/login'
     | '/privacy'
     | '/prizes'
-    | '/register'
     | '/terms'
     | '/theme'
     | '/timeline'
@@ -266,16 +236,13 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessibility'
-    | '/auth'
     | '/contact'
     | '/copyright'
     | '/event'
     | '/faq'
     | '/guidelines'
-    | '/login'
     | '/privacy'
     | '/prizes'
-    | '/register'
     | '/terms'
     | '/theme'
     | '/timeline'
@@ -293,16 +260,13 @@ export interface FileRouteTypes {
     | '/_portal'
     | '/about'
     | '/accessibility'
-    | '/auth'
     | '/contact'
     | '/copyright'
     | '/event'
     | '/faq'
     | '/guidelines'
-    | '/login'
     | '/privacy'
     | '/prizes'
-    | '/register'
     | '/terms'
     | '/theme'
     | '/timeline'
@@ -321,16 +285,13 @@ export interface RootRouteChildren {
   PortalRouteRoute: typeof PortalRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
-  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   CopyrightRoute: typeof CopyrightRoute
   EventRoute: typeof EventRoute
   FaqRoute: typeof FaqRoute
   GuidelinesRoute: typeof GuidelinesRoute
-  LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
   PrizesRoute: typeof PrizesRoute
-  RegisterRoute: typeof RegisterRoute
   TermsRoute: typeof TermsRoute
   ThemeRoute: typeof ThemeRoute
   TimelineRoute: typeof TimelineRoute
@@ -359,13 +320,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/prizes': {
       id: '/prizes'
       path: '/prizes'
@@ -378,13 +332,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guidelines': {
@@ -420,13 +367,6 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/accessibility': {
@@ -564,16 +504,13 @@ const rootRouteChildren: RootRouteChildren = {
   PortalRouteRoute: PortalRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
-  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   CopyrightRoute: CopyrightRoute,
   EventRoute: EventRoute,
   FaqRoute: FaqRoute,
   GuidelinesRoute: GuidelinesRoute,
-  LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
   PrizesRoute: PrizesRoute,
-  RegisterRoute: RegisterRoute,
   TermsRoute: TermsRoute,
   ThemeRoute: ThemeRoute,
   TimelineRoute: TimelineRoute,

@@ -60,10 +60,10 @@ const PANELS: PanelDef[] = [
     depth: "−4 000 m · Midnight zone",
   },
   {
-    kicker: "Your descent begins",
-    title: "JOIN THE DIVE",
-    line1: "Registrations open 3 August 2026.",
-    line2: "Assemble your crew and solve the next generation of deep-sea mining challenges.",
+    kicker: "The challenge",
+    title: "DEEP-SEA MINING",
+    line1: "Explore the next generation of sustainable deep-sea mining challenges.",
+    line2: "",
     depth: "−6 000 m · Abyssal plain",
     cta: true,
   },
@@ -735,10 +735,7 @@ export const Component = ({ onExplore }: { onExplore?: () => void } = {}) => {
               <div className="hero-depth-tag">{panel.depth}</div>
               {(panel.cta || isStatic) && (
                 <div className="hero-cta">
-                  <a href="/register" className="hero-btn hero-btn-primary">
-                    Register your team
-                  </a>
-                  <button type="button" onClick={onExplore} className="hero-btn hero-btn-ghost">
+                  <button type="button" onClick={onExplore} className="hero-btn hero-btn-primary">
                     Explore the challenge
                   </button>
                 </div>

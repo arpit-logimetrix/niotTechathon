@@ -1,5 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHeader } from "@/components/site-layout";
 import { DeepSection } from "@/components/deep-section";
 import { Reveal } from "@/components/reveal";
@@ -11,7 +10,7 @@ import {
   COMMON_REQUIREMENTS,
   DELIVERABLES,
 } from "@/lib/problem-statements";
-import { handleGlow, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/theme")({
   head: () => ({
@@ -166,17 +165,6 @@ function ThemePage() {
                 </ul>
               </div>
             </div>
-          </Reveal>
-
-          <Reveal delay={120} className="mt-14">
-            <Link
-              to="/register"
-              onMouseMove={handleGlow}
-              className="btn-glow group inline-flex items-center gap-2 rounded-sm bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg transition-transform hover:-translate-y-0.5"
-            >
-              Register for a problem statement{" "}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
           </Reveal>
         </section>
       </DeepSection>

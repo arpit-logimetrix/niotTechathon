@@ -12,13 +12,13 @@ import {
   GraduationCap,
   Ban,
   CalendarClock,
+  AlertTriangle,
 } from "lucide-react";
 import { SiteLayout } from "@/components/site-layout";
 import { Reveal } from "@/components/reveal";
 import { PsExplorer } from "@/components/ps-explorer";
 import { TiltCard } from "@/components/tilt-card";
 import { CountUp } from "@/components/count-up";
-import { Countdown } from "@/components/countdown";
 import { Component as HorizonHero } from "@/components/ui/horizon-hero-section";
 import { STAGES, PHASES } from "@/lib/stages";
 import { CURTAIN_RAISER } from "@/lib/event";
@@ -63,6 +63,28 @@ const ELIGIBLE = [
 function Index() {
   return (
     <SiteLayout>
+      <section
+        role="alert"
+        aria-label="Notice of Termination"
+        className="border-b-2 border-destructive/50 bg-[oklch(0.18_0.06_25)] text-on-dark"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10 lg:px-8 lg:py-12">
+          <div className="flex flex-col gap-4 rounded-lg border border-destructive/40 bg-destructive/15 p-6 shadow-lg backdrop-blur-sm sm:flex-row sm:items-start sm:gap-5 sm:p-8">
+            <AlertTriangle className="h-8 w-8 shrink-0 text-destructive sm:mt-1 sm:h-9 sm:w-9" />
+            <div>
+              <div className="text-sm font-bold uppercase tracking-widest text-destructive sm:text-base">
+                Important Notice — Termination of Technothon 2026
+              </div>
+              <p className="mt-2.5 text-lg font-semibold leading-relaxed text-on-dark sm:text-xl lg:text-2xl">
+                The Technothon is being terminated in the absence of adequate participation and
+                non-receipt of innovative, feasible and scalable solutions to the proposed technical
+                challenges.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Immersive scroll-driven dive into the deep ocean */}
       <HorizonHero onExplore={scrollToMission} />
 
@@ -124,18 +146,14 @@ function Index() {
           </div>
         </section>
 
-        {/* Mission control — countdown, stats and primary actions */}
+        {/* Mission control — stats and primary actions */}
         <section id="mission" className="relative scroll-mt-20">
           <div className="mx-auto max-w-7xl px-4 py-20 lg:px-8 lg:py-24">
             <div className="max-w-3xl">
-              <Reveal className="inline-flex items-center gap-2 rounded-full border border-on-dark/20 bg-on-dark/10 px-3 py-1 text-xs font-medium uppercase tracking-widest backdrop-blur">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> Registrations
-                open 3 August 2026
-              </Reveal>
               <Reveal
                 as="h2"
                 delay={80}
-                className="font-display mt-6 text-3xl font-bold tracking-tight sm:text-4xl"
+                className="font-display text-3xl font-bold tracking-tight sm:text-4xl"
               >
                 A National Innovation Challenge to engineer sustainable deep sea mining
               </Reveal>
@@ -149,23 +167,11 @@ function Index() {
               </Reveal>
               <Reveal delay={240} className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  to="/register"
-                  onMouseMove={handleGlow}
-                  className="btn-glow group inline-flex items-center gap-2 rounded-sm bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg transition-transform hover:-translate-y-0.5"
-                >
-                  Register your team{" "}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
                   to="/guidelines"
                   className="inline-flex items-center gap-2 rounded-sm border border-on-dark/30 bg-on-dark/5 px-6 py-3 text-sm font-semibold text-on-dark backdrop-blur transition-colors hover:bg-on-dark/10"
                 >
                   Read the guidelines
                 </Link>
-              </Reveal>
-
-              <Reveal delay={320} className="mt-10 max-w-md">
-                <Countdown />
               </Reveal>
             </div>
 
@@ -532,34 +538,6 @@ function Index() {
           </Reveal>
         </section>
 
-        {/* CTA band — same water, just a hairline divider */}
-        <section className="relative border-t border-on-dark/10">
-          <Reveal className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 lg:flex-row lg:items-center lg:px-8">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight">Ready to submit your idea?</h2>
-              <p className="mt-2 text-sm text-on-dark/65">
-                Team registration takes about 10 minutes. You can edit your submission until the
-                deadline.
-              </p>
-            </div>
-            <div className="flex gap-3">
-              <Link
-                to="/timeline"
-                className="inline-flex items-center rounded-sm border border-on-dark/25 bg-on-dark/5 px-5 py-3 text-sm font-semibold text-on-dark backdrop-blur transition-colors hover:bg-on-dark/10"
-              >
-                View timeline
-              </Link>
-              <Link
-                to="/register"
-                onMouseMove={handleGlow}
-                className="btn-glow group inline-flex items-center gap-2 rounded-sm bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground hover:bg-accent/90"
-              >
-                Start registration{" "}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </Reveal>
-        </section>
       </div>
     </SiteLayout>
   );

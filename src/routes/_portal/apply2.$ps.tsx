@@ -306,7 +306,7 @@ function Apply2Page() {
       } = await supabase.auth.getSession();
       if (!session) {
         toast.error("Session expired — please sign in again.");
-        navigate({ to: "/login" });
+        navigate({ to: "/" });
         return;
       }
       const res = await fetch(`/api/portal/phase2?ps=${ps}`, {
